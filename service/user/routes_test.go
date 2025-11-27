@@ -40,7 +40,7 @@ func TestUserServiceHandlers(t *testing.T) {
 		router.ServeHTTP(rr, req)
 
 		if rr.Code != http.StatusBadRequest {
-			t.Errorf("handler returned wrong status code: got %v want %v", rr.Code, http.StatusBadRequest)
+			t.Errorf("handler returned wrong status code: got %d want %d", rr.Code, http.StatusBadRequest)
 		}
 	})
 
@@ -68,7 +68,7 @@ func TestUserServiceHandlers(t *testing.T) {
 		router.ServeHTTP(rr, req)
 
 		if rr.Code != http.StatusCreated {
-			t.Errorf("handler created the user: got %v want %v", rr.Code, http.StatusCreated)
+			t.Errorf("handler created the user: got %d want %d", rr.Code, http.StatusCreated)
 		}
 	})
 }

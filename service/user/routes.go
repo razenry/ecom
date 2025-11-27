@@ -45,10 +45,10 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Check if user already exists
-	_, err :=h.store.GetUserByEmail(payload.Email)
+	_, err := h.store.GetUserByEmail(payload.Email)
 
 	if err == nil {
-		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("User with email %s already exists", payload.Email))
+		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("user with email %v already exists", payload.Email))
 		return
 	}
 
